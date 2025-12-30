@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact - Garage Martin{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-7 bg-gradient min-vh-100">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-xl-5">
+                <!-- TITRE ULTRA-SPACIEUX -->
+                <div class="text-center mb-7">
+                    <h1 class="display-3 fw-bold text-primary mb-4 lh-1">📞 Contact</h1>
+                    <p class="lead fs-4 text-muted mb-0">Service client dédié - Réponse sous 24h</p>
+                </div>
+                
+                <!-- CARTE ULTRA-AÉRÉE -->
+                <div class="card border-0 shadow-xl rounded-4">
+                    <div class="card-body p-7 p-lg-8">
+                        <form method="post">
+                            <!-- NOM - ESPACE MAX -->
+                            <div class="mb-6">
+                                <label class="form-label display-6 fw-bold mb-4 text-dark">👤 Nom complet</label>
+                                <input type="text" class="form-control form-control-xxl border-3 border-primary shadow-lg rounded-4 py-4 px-5" 
+                                       name="nom" placeholder="Jean Dupont" required>
+                            </div>
+                            
+                            <!-- EMAIL - ESPACE MAX -->
+                            <div class="mb-6">
+                                <label class="form-label display-6 fw-bold mb-4 text-dark">📧 Email</label>
+                                <input type="email" class="form-control form-control-xxl border-3 border-primary shadow-lg rounded-4 py-4 px-5" 
+                                       name="email" placeholder="jean.dupont@email.com" required>
+                            </div>
+                            
+                            <!-- MESSAGE - ZONE ÉNORME -->
+                            <div class="mb-7">
+                                <label class="form-label display-6 fw-bold mb-4 text-dark">💬 Votre message</label>
+                                <textarea class="form-control form-control-xxl border-3 border-primary shadow-lg rounded-4 py-4 px-5" 
+                                          rows="10" name="message" 
+                                          placeholder="Décrivez-nous votre demande de devis, votre panne automobile ou votre question technique en détail..."
+                                          required></textarea>
+                            </div>
+                            
+                            <!-- BOUTONS ULTRA-CLARIFS -->
+                            <div class="d-flex gap-4 justify-content-center">
+                                <button type="submit" class="btn btn-primary btn-xxl px-6 py-4 shadow-2xl fs-4 rounded-pill">
+                                    🚀 Envoyer
+                                </button>
+                                <a href="/" class="btn btn-outline-secondary btn-xxl px-6 py-4 shadow-lg fs-4 rounded-pill">
+                                    ← Accueil
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
