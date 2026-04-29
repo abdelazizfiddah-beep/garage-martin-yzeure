@@ -1,59 +1,44 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Contact - Garage Martin{% endblock %}
+{% block title %}Contact - Garage Martin Yzeure{% endblock %}
 
 {% block body %}
-<div class="container-fluid py-7 bg-gradient min-vh-100">
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-6 col-xl-5">
-                <!-- TITRE ULTRA-SPACIEUX -->
-                <div class="text-center mb-7">
-                    <h1 class="display-3 fw-bold text-primary mb-4 lh-1">📞 Contact</h1>
-                    <p class="lead fs-4 text-muted mb-0">Service client dédié - Réponse sous 24h</p>
-                </div>
-                
-                <!-- CARTE ULTRA-AÉRÉE -->
-                <div class="card border-0 shadow-xl rounded-4">
-                    <div class="card-body p-7 p-lg-8">
-                        <form method="post">
-                            <!-- NOM - ESPACE MAX -->
-                            <div class="mb-6">
-                                <label class="form-label display-6 fw-bold mb-4 text-dark">👤 Nom complet</label>
-                                <input type="text" class="form-control form-control-xxl border-3 border-primary shadow-lg rounded-4 py-4 px-5" 
-                                       name="nom" placeholder="Jean Dupont" required>
-                            </div>
-                            
-                            <!-- EMAIL - ESPACE MAX -->
-                            <div class="mb-6">
-                                <label class="form-label display-6 fw-bold mb-4 text-dark">📧 Email</label>
-                                <input type="email" class="form-control form-control-xxl border-3 border-primary shadow-lg rounded-4 py-4 px-5" 
-                                       name="email" placeholder="jean.dupont@email.com" required>
-                            </div>
-                            
-                            <!-- MESSAGE - ZONE ÉNORME -->
-                            <div class="mb-7">
-                                <label class="form-label display-6 fw-bold mb-4 text-dark">💬 Votre message</label>
-                                <textarea class="form-control form-control-xxl border-3 border-primary shadow-lg rounded-4 py-4 px-5" 
-                                          rows="10" name="message" 
-                                          placeholder="Décrivez-nous votre demande de devis, votre panne automobile ou votre question technique en détail..."
-                                          required></textarea>
-                            </div>
-                            
-                            <!-- BOUTONS ULTRA-CLARIFS -->
-                            <div class="d-flex gap-4 justify-content-center">
-                                <button type="submit" class="btn btn-primary btn-xxl px-6 py-4 shadow-2xl fs-4 rounded-pill">
-                                    🚀 Envoyer
-                                </button>
-                                <a href="/" class="btn btn-outline-secondary btn-xxl px-6 py-4 shadow-lg fs-4 rounded-pill">
-                                    ← Accueil
-                                </a>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+<section class="hero">
+    <div class="hero-card">
+        <div class="badge">Contact</div>
+        <h1>Nous contacter</h1>
+        <p class="subtitle">Remplissez le formulaire ci-dessous pour nous envoyer votre demande.</p>
+
+        {% if success is defined and success %}
+            <div class="alert-success">Votre message a bien été pris en compte.</div>
+        {% endif %}
+
+        <form class="contact-form" method="post" action="/contact">
+            <div class="form-group">
+                <label for="name">Nom</label>
+                <input type="text" id="name" name="name" placeholder="Votre nom" required>
             </div>
-        </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Votre email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Téléphone</label>
+                <input type="text" id="phone" name="phone" placeholder="Votre téléphone">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="6" placeholder="Votre message" required></textarea>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Envoyer</button>
+                <a href="/" class="btn btn-secondary">Retour Accueil</a>
+            </div>
+        </form>
     </div>
-</div>
+</section>
 {% endblock %}
